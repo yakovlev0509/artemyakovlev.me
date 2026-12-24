@@ -1,927 +1,757 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Artem Yakovlev | Senior Mobile Software Architect</title>
-    <meta
-      name="description"
-      content="Portfolio site for Artem Yakovlev, a senior mobile software architect focused on high-quality iOS products, architecture, and delivery."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #f5f7fb;
-        --surface: rgba(255, 255, 255, 0.82);
-        --surface-strong: #ffffff;
-        --ink: #162033;
-        --muted: #58647c;
-        --line: rgba(22, 32, 51, 0.1);
-        --brand: #1976d2;
-        --brand-deep: #0f4aa8;
-        --brand-soft: rgba(25, 118, 210, 0.12);
-        --accent: #17b7a0;
-        --shadow: 0 24px 60px rgba(30, 42, 73, 0.12);
-        --radius-xl: 32px;
-        --radius-lg: 22px;
-        --radius-md: 16px;
-        --max-width: 1180px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        font-family: "Manrope", sans-serif;
-        color: var(--ink);
-        background:
-          radial-gradient(circle at top left, rgba(23, 183, 160, 0.16), transparent 26%),
-          radial-gradient(circle at top right, rgba(25, 118, 210, 0.18), transparent 28%),
-          linear-gradient(180deg, #eef4fb 0%, #f8fafc 35%, #f3f6fb 100%);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      .shell {
-        width: min(var(--max-width), calc(100% - 32px));
-        margin: 0 auto;
-      }
-
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        backdrop-filter: blur(18px);
-        background: rgba(245, 247, 251, 0.72);
-        border-bottom: 1px solid rgba(22, 32, 51, 0.06);
-      }
-
-      .topbar-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        padding: 18px 0;
-      }
-
-      .brand {
-        font-family: "Space Grotesk", sans-serif;
-        font-size: 1.05rem;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-      }
-
-      .nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 18px;
-        font-size: 0.95rem;
-        color: var(--muted);
-      }
-
-      .nav a:hover,
-      .nav a:focus-visible {
-        color: var(--brand-deep);
-      }
-
-      main {
-        padding: 34px 0 72px;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1.3fr 0.9fr;
-        gap: 28px;
-        align-items: stretch;
-      }
-
-      .panel {
-        background: var(--surface);
-        border: 1px solid rgba(255, 255, 255, 0.75);
-        border-radius: var(--radius-xl);
-        box-shadow: var(--shadow);
-      }
-
-      .hero-copy {
-        padding: 44px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .hero-copy::after {
-        content: "";
-        position: absolute;
-        inset: auto -60px -90px auto;
-        width: 240px;
-        height: 240px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(23, 183, 160, 0.18), transparent 70%);
-      }
-
-      .eyebrow,
-      .section-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--brand-deep);
-        font-size: 0.82rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before,
-      .section-label::before {
-        content: "";
-        width: 36px;
-        height: 2px;
-        background: currentColor;
-        opacity: 0.35;
-      }
-
-      h1,
-      h2,
-      h3 {
-        margin: 0;
-        letter-spacing: -0.04em;
-      }
-
-      h1 {
-        max-width: 11ch;
-        margin-top: 18px;
-        font-family: "Space Grotesk", sans-serif;
-        font-size: clamp(3rem, 6vw, 5.2rem);
-        line-height: 0.95;
-      }
-
-      .hero-copy h1 span {
-        color: var(--brand);
-      }
-
-      .hero-copy p {
-        max-width: 60ch;
-        margin: 22px 0 0;
-        font-size: 1.02rem;
-        line-height: 1.8;
-        color: var(--muted);
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 28px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
-        padding: 0 20px;
-        border-radius: 999px;
-        border: 1px solid transparent;
-        font-weight: 700;
-        transition: 180ms ease;
-      }
-
-      .button.primary {
-        color: #fff;
-        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
-      }
-
-      .button.secondary {
-        color: var(--ink);
-        border-color: var(--line);
-        background: rgba(255, 255, 255, 0.72);
-      }
-
-      .button:hover,
-      .button:focus-visible {
-        transform: translateY(-2px);
-      }
-
-      .hero-meta {
-        display: grid;
-        gap: 18px;
-        padding: 28px;
-      }
-
-      .identity-card {
-        padding: 28px;
-        min-height: 100%;
-        background:
-          linear-gradient(180deg, rgba(25, 118, 210, 0.08) 0%, rgba(255, 255, 255, 0.94) 60%),
-          var(--surface-strong);
-      }
-
-      .portrait-frame {
-        width: min(100%, 320px);
-        margin: 0 auto 24px;
-        padding: 12px;
-        border-radius: 36px;
-        background:
-          linear-gradient(135deg, rgba(25, 118, 210, 0.16), rgba(23, 183, 160, 0.18)),
-          #fff;
-        box-shadow: 0 24px 50px rgba(15, 74, 168, 0.14);
-      }
-
-      .portrait-frame img {
-        aspect-ratio: 1 / 1;
-        width: 100%;
-        border-radius: 28px;
-        object-fit: cover;
-        filter: grayscale(100%);
-      }
-
-      .status-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 0 8px rgba(23, 183, 160, 0.12);
-      }
-
-      .identity-row {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 26px;
-      }
-
-      .identity-title {
-        font-size: 0.92rem;
-        color: var(--muted);
-      }
-
-      .identity-role {
-        margin-top: 6px;
-        font-size: 1.32rem;
-        font-weight: 800;
-      }
-
-      .stat-grid,
-      .contact-grid,
-      .expertise-grid,
-      .impact-grid {
-        display: grid;
-        gap: 16px;
-      }
-
-      .stat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .stat-card,
-      .contact-card,
-      .skill-card,
-      .impact-card,
-      .timeline-card,
-      .quote-card {
-        padding: 22px;
-        border-radius: var(--radius-lg);
-        background: var(--surface-strong);
-        border: 1px solid var(--line);
-      }
-
-      .stat-value {
-        font-size: 2rem;
-        font-weight: 800;
-        letter-spacing: -0.05em;
-      }
-
-      .stat-label,
-      .meta-label,
-      .item-copy,
-      .job-meta {
-        color: var(--muted);
-      }
-
-      section {
-        margin-top: 28px;
-      }
-
-      .two-column {
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: 28px;
-      }
-
-      .section-panel {
-        padding: 32px;
-      }
-
-      .section-panel h2 {
-        margin-top: 14px;
-        font-family: "Space Grotesk", sans-serif;
-        font-size: clamp(2rem, 4vw, 3.1rem);
-      }
-
-      .lede {
-        margin-top: 16px;
-        max-width: 60ch;
-        line-height: 1.8;
-        color: var(--muted);
-      }
-
-      .impact-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 26px;
-      }
-
-      .impact-card strong,
-      .skill-card strong,
-      .contact-card strong {
-        display: block;
-        font-size: 1.06rem;
-      }
-
-      .impact-card p,
-      .skill-card p,
-      .contact-card p,
-      .timeline-card p,
-      .quote-card p {
-        margin: 10px 0 0;
-        line-height: 1.7;
-        color: var(--muted);
-      }
-
-      .timeline {
-        display: grid;
-        gap: 18px;
-        margin-top: 26px;
-      }
-
-      .timeline-card {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .timeline-card::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 5px;
-        background: linear-gradient(180deg, var(--brand), var(--accent));
-      }
-
-      .timeline-card-inner {
-        padding-left: 16px;
-      }
-
-      .job-topline {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8px 20px;
-      }
-
-      .timeline-card h3 {
-        font-size: 1.28rem;
-      }
-
-      .job-company {
-        margin-top: 6px;
-        font-weight: 700;
-      }
-
-      .job-meta {
-        font-size: 0.92rem;
-        font-weight: 700;
-      }
-
-      .pill-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 16px;
-      }
-
-      .pill {
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: var(--brand-soft);
-        color: var(--brand-deep);
-        font-size: 0.86rem;
-        font-weight: 700;
-      }
-
-      .expertise-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 24px;
-      }
-
-      .quote-card {
-        margin-top: 24px;
-        background:
-          linear-gradient(135deg, rgba(25, 118, 210, 0.08), rgba(23, 183, 160, 0.12)),
-          var(--surface-strong);
-      }
-
-      .quote-card strong {
-        display: block;
-        font-size: 1.15rem;
-      }
-
-      .contact-grid {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        margin-top: 24px;
-      }
-
-      .contact-card a {
-        color: var(--brand-deep);
-        font-weight: 700;
-      }
-
-      footer {
-        padding: 26px 0 12px;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      @media (max-width: 980px) {
-        .hero,
-        .two-column {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-copy,
-        .section-panel {
-          padding: 30px;
-        }
-
-        .contact-grid,
-        .impact-grid,
-        .expertise-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 720px) {
-        .topbar-inner {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        .nav {
-          gap: 12px 16px;
-        }
-
-        main {
-          padding-top: 18px;
-        }
-
-        .hero-copy {
-          padding: 24px;
-        }
-
-        .hero-meta {
-          padding: 0;
-        }
-
-        .identity-card {
-          padding: 24px;
-        }
-
-        .stat-grid {
-          grid-template-columns: 1fr;
-        }
-
-        h1 {
-          max-width: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="shell topbar-inner">
-        <a class="brand" href="#top">Artem Yakovlev</a>
-        <nav class="nav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#expertise">Expertise</a>
-          <a href="#contact">Contact</a>
-        </nav>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artem Yakovlev — Senior Mobile Software Architect</title>
+<meta name="description" content="CV of Artem Yakovlev, senior mobile software architect. iOS products end to end since 2014: architecture, delivery and App Store release across health tech, sports, real estate, fintech and creator tools." />
+<meta name="author" content="Artem Yakovlev" />
+<meta name="theme-color" content="#0A0B0D" />
+<link rel="canonical" href="https://yakovlev0509.github.io/artemyakovlev.me/" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://yakovlev0509.github.io/artemyakovlev.me/" />
+<meta property="og:title" content="Artem Yakovlev — Senior Mobile Software Architect" />
+<meta property="og:description" content="iOS products end to end since 2014. Nine product teams, seven own apps on the App Store." />
+<meta property="og:image" content="https://yakovlev0509.github.io/artemyakovlev.me/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Artem Yakovlev — Senior Mobile Software Architect" />
+<meta name="twitter:description" content="iOS products end to end since 2014. Nine product teams, seven own apps on the App Store." />
+<meta name="twitter:image" content="https://yakovlev0509.github.io/artemyakovlev.me/assets/og.jpg" />
+
+<link rel="icon" href="assets/portrait.jpg" />
+<script>
+  (function () {
+    var r = document.documentElement, t = null;
+    try { t = localStorage.getItem('ay-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    r.setAttribute('data-theme', t);
+    r.classList.add('js');
+    // Hold the name's entrance for the motion layer; show it anyway if that layer is slow to arrive.
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      r.classList.add('fx-wait');
+      setTimeout(function () { r.classList.remove('fx-wait'); }, 1600);
+    }
+  })();
+</script>
+<link rel="modulepreload" href="assets/vendor/anime.esm.min.js">
+<link rel="modulepreload" href="assets/cv.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Artem Yakovlev","jobTitle":"Senior Mobile Software Architect","worksFor":{"@type":"Organization","name":"Sky-High","url":"https://skyhighapps.com"},"address":{"@type":"PostalAddress","addressLocality":"Zaporizhzhya","addressCountry":"UA"},"url":"https://yakovlev0509.github.io/artemyakovlev.me/","image":"https://yakovlev0509.github.io/artemyakovlev.me/assets/portrait.jpg","knowsAbout":["iOS","Swift","SwiftUI","UIKit","Mobile architecture","Firebase","CI/CD"],"sameAs":["https://www.linkedin.com/in/artem-yakovlev0509/","https://github.com/yakovlev0509","https://yakovlev0509.github.io/links/","https://apps.apple.com/us/developer/artem-iakovliev/id916523063"]}
+</script>
+<style>
+  :root {
+    --font-d: 'Archivo', system-ui, sans-serif;
+    --font-b: 'Inter Tight', system-ui, sans-serif;
+    --font-m: 'JetBrains Mono', ui-monospace, monospace;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --bg:#0A0B0D; --bg-1:#111317; --bg-2:#181B20; --line:#22262D; --line-2:#333943;
+    --text:#ECEEF1; --dim:#9097A1; --accent:#56BBAC; --on-c:#07100F; --live:#7FC79B;
+    --own:#E5B350; --edu:#5B6472;
+    --glow: rgba(86,187,172,.13);
+    --lw: 172px;                 /* width of the label column in the career map */
+    --y0: 2012; --span: 15;      /* the map runs from 2012 to 2027 */
+  }
+  [data-theme="light"] {
+    --bg:#F2F1EC; --bg-1:#FBFAF7; --bg-2:#FFFFFF; --line:#E0DED6; --line-2:#C9C6BC;
+    --text:#121416; --dim:#5A6068; --accent:#1E7A6C; --on-c:#FFFFFF; --live:#2F7D50;
+    --own:#A8750F; --edu:#A9AEB6;
+    --glow: rgba(30,122,108,.10);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--text); background: var(--bg);
+    font-family: var(--font-b); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60% 46% at 82% -6%, var(--glow), transparent 70%),
+      radial-gradient(40% 34% at 0% 12%, var(--glow), transparent 70%);
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--on-c); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+
+  .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--font-m); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+  }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-c); padding: 8px 14px; border-radius: 8px; z-index: 50; }
+  .skip:focus { left: 12px; }
+
+  /* ---------- top bar ---------- */
+  .bar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .bar.stuck { border-color: var(--line); }
+  .barIn { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-d); font-weight: 700; font-stretch: 110%; letter-spacing: -.01em; }
+  .mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 22%, transparent); }
+  .nav { margin-left: auto; display: flex; gap: 26px; font-family: var(--font-m); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .nav a { padding: 6px 0; transition: color .2s; }
+  .nav a:hover, .nav a.cur { color: var(--text); }
+  .tgl { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 50%; color: var(--dim); transition: color .2s, border-color .2s, transform .5s var(--ease); }
+  .tgl:hover { color: var(--text); border-color: var(--dim); transform: rotate(40deg); }
+  .tgl svg { width: 17px; height: 17px; }
+  .pdf { font-family: var(--font-m); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; background: var(--accent); color: var(--on-c); font-weight: 500; white-space: nowrap; transition: transform .25s var(--ease), filter .2s; }
+  .pdf:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(40px, 8vw, 96px) 0 clamp(44px, 6vw, 72px); }
+  .heroTop { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 48px; align-items: end; }
+  .name {
+    margin-top: 18px;
+    font-family: var(--font-d); font-weight: 700; font-stretch: 112%;
+    font-variation-settings: 'wdth' 112, 'wght' 700;
+    font-size: clamp(3.3rem, 12.4vw, 10.2rem); line-height: .86; letter-spacing: -.035em;
+  }
+  .name > span { display: block; }
+  .name > span:last-child { color: var(--accent); }
+  .name i { font-style: normal; display: inline-block; }
+  .ch { display: inline-block; font-weight: inherit; font-variation-settings: 'wdth' var(--wd, 112), 'wght' var(--wg, 700); }
+  .fx-wait .name { opacity: 0; }
+  .portrait { width: clamp(112px, 19vw, 232px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; filter: grayscale(1) contrast(1.04); border: 1px solid var(--line-2); box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); }
+
+  .heroMid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 64px; margin-top: clamp(28px, 4vw, 48px); align-items: start; }
+  .lede { font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.42; letter-spacing: -.01em; max-width: 34em; }
+  .lede em { font-style: normal; color: var(--dim); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-2); }
+  .stats li { padding: 16px 14px 0 0; }
+  .stats li + li { padding-left: 18px; border-left: 1px solid var(--line); }
+  .stats b { display: block; font-family: var(--font-d); font-stretch: 112%; font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; margin-top: 8px; font-family: var(--font-m); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 500; font-size: 15px; transition: transform .25s var(--ease), translate .25s var(--ease), border-color .2s, background .2s, color .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--text); }
+  .btn.main { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn.main:hover { background: var(--accent); border-color: var(--accent); color: var(--on-c); }
+
+  .now { margin-top: 34px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-1); align-items: baseline; }
+  .now .eyebrow { color: var(--live); display: inline-flex; align-items: center; gap: 9px; }
+  .now .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live); animation: pulse 2.4s ease-in-out infinite; }
+  .now p { font-size: 15.5px; color: var(--dim); }
+  .now p b { color: var(--text); font-weight: 500; }
+  .now a { border-bottom: 1px solid var(--line-2); transition: border-color .2s, color .2s; }
+  .now a:hover { color: var(--accent); border-color: var(--accent); }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 50%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
+
+  /* ---------- sections ---------- */
+  .sec { padding: clamp(52px, 7vw, 92px) 0 0; }
+  .secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
+  .secHead h2 { font-family: var(--font-d); font-stretch: 112%; font-weight: 700; font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1; letter-spacing: -.03em; }
+  .secNote { margin-top: 18px; color: var(--dim); max-width: 46em; }
+
+  /* ---------- career map ---------- */
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 26px; }
+  .filter .eyebrow { margin-right: 6px; }
+  .chip { font-family: var(--font-m); font-size: 12px; letter-spacing: .04em; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--dim); transition: color .2s, border-color .2s, background .2s; }
+  .chip sup { font-size: 10px; margin-left: 5px; opacity: .7; vertical-align: 0; }
+  .chip:hover { color: var(--text); border-color: var(--dim); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-c); }
+  .filterOut { font-family: var(--font-m); font-size: 12px; color: var(--dim); min-height: 1.6em; margin-top: 12px; }
+  .filterOut b { color: var(--accent); font-weight: 500; }
+
+  .map { margin-top: 14px; padding: 30px 26px 18px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-1); }
+  .axis { position: relative; height: 22px; margin-left: var(--lw); font-family: var(--font-m); font-size: 11px; color: var(--dim); }
+  .axis span { position: absolute; left: calc((var(--y) - var(--y0)) / var(--span) * 100%); top: 0; padding-left: 5px; }
+  .lanes { position: relative; touch-action: pan-y; }
+  .lanes::before {   /* year grid */
+    content: ""; position: absolute; left: var(--lw); right: 0; top: 0; bottom: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--span)));
+    background-size: 100% 100%;
+    border-right: 1px solid var(--line);
+  }
+  .grp { position: relative; padding: 14px 0 4px; font-family: var(--font-m); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .lane { position: relative; display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: center; height: 34px; border-radius: 8px; transition: opacity .25s, background .2s; }
+  a.lane:hover, a.lane:focus-visible, .lane.on { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .lane .lb { font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px 0 8px; transition: color .2s; }
+  .lane.on .lb, a.lane:hover .lb { color: var(--accent); }
+  .lane.own .lb, .lane.edu .lb { color: var(--dim); font-weight: 400; }
+  .track { position: relative; height: 100%; }
+  .bar-x {
+    position: absolute; top: 9px; bottom: 9px; border-radius: 5px; background: var(--accent);
+    left: calc((var(--a) - var(--y0)) / var(--span) * 100%);
+    width: max(6px, calc((var(--b) - var(--a)) / var(--span) * 100%));
+    transform-origin: left center; transition: filter .2s, top .2s var(--ease), bottom .2s var(--ease);
+  }
+  a.lane:hover .bar-x, .lane.on .bar-x { top: 6px; bottom: 6px; filter: brightness(1.12); }
+  .lane.edu .bar-x { background: var(--edu); top: 13px; bottom: 13px; }
+  .lane.edu .bar-x.clip { border-radius: 0 5px 5px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 22px); mask: linear-gradient(90deg, transparent, #000 22px); }
+  .dot { position: absolute; top: 50%; left: calc((var(--a) - var(--y0)) / var(--span) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--own); border: 2px solid var(--bg-1); box-sizing: content-box; transition: transform .25s var(--ease); z-index: 1; }
+  .dot:hover, .dot:focus-visible { transform: scale(1.5); z-index: 2; }
+  .lane.dim, .js .role.rv.dim, .role.dim { opacity: .22; }
+  .guide { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--text); opacity: 0; pointer-events: none; left: calc(var(--lw) + (100% - var(--lw)) * var(--gx, 0)); transition: opacity .2s; z-index: 3; }
+  .guide.show { opacity: .55; }
+  .today { position: absolute; top: -20px; bottom: 0; width: 0; border-left: 1px dashed var(--live); pointer-events: none; left: calc(var(--lw) + (100% - var(--lw)) * var(--tx, .99)); }
+  .today::after { content: "Today"; position: absolute; top: -32px; right: -8px; font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--live); }
+  .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 16px 0 0 var(--lw); padding-top: 14px; border-top: 1px solid var(--line); min-height: 52px; font-size: 14.5px; color: var(--dim); }
+  .readout b { font-family: var(--font-m); font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); min-width: 8ch; }
+  .readout em { font-style: normal; color: var(--accent); }
+
+  /* ---------- roles ---------- */
+  .roles { counter-reset: r; }
+  .role { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 10px 32px; padding: 30px 0 32px; border-bottom: 1px solid var(--line); position: relative; transition: opacity .25s; scroll-margin-top: 90px; }
+  .role::before { content: ""; position: absolute; left: -20px; top: 28px; bottom: 30px; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .5s var(--ease); }
+  .role:hover::before, .role:target::before { transform: scaleY(1); }
+  .role:target h3 { color: var(--accent); }
+  .when { font-family: var(--font-m); font-size: 12.5px; line-height: 1.75; color: var(--dim); letter-spacing: .02em; }
+  .when b { display: block; color: var(--text); font-weight: 500; letter-spacing: .04em; }
+  .role h3 { font-family: var(--font-d); font-stretch: 108%; font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.95rem); line-height: 1.08; letter-spacing: -.025em; transition: color .3s; }
+  .role .co { margin-top: 6px; font-weight: 500; font-size: 16.5px; }
+  .role .co span { color: var(--dim); font-weight: 400; }
+  .role p.what { margin-top: 14px; color: var(--dim); max-width: 44em; }
+  .role p.did { margin-top: 10px; max-width: 44em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags li { font-family: var(--font-m); font-size: 11.5px; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--dim); transition: color .2s, border-color .2s; }
+  .tags li.hit { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- own apps ---------- */
+  .apps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .app { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 8px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-1); transition: transform .35s var(--ease), border-color .2s; }
+  .app:hover { transform: translateY(-5px); border-color: var(--line-2); }
+  .app img { width: 60px; height: 60px; border-radius: 14px; box-shadow: 0 12px 22px -12px rgba(0,0,0,.6); }
+  .app b { font-weight: 500; font-size: 14.5px; line-height: 1.2; }
+  .app span { font-family: var(--font-m); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .more { display: inline-block; margin-top: 22px; font-weight: 500; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+  .more:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- skills / education ---------- */
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+  .cols > div { padding-top: 26px; }
+  .cols h3 { font-family: var(--font-m); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+  .kv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .kv dt { color: var(--dim); }
+  .edu li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .edu time, .edu .yr { font-family: var(--font-m); font-size: 12.5px; color: var(--dim); padding-top: 3px; }
+  .edu b { font-weight: 500; display: block; }
+  .edu span { color: var(--dim); font-size: 14.5px; }
+  .langs { display: flex; gap: 28px; padding: 16px 0 4px; }
+  .lang { display: flex; align-items: center; gap: 12px; font-size: 15.5px; }
+  .ring { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-m); font-size: 11px; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); position: relative; isolation: isolate; }
+  .ring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--bg); z-index: -1; }
+
+  /* ---------- contact ---------- */
+  .hello { margin-top: clamp(60px, 8vw, 104px); padding: clamp(34px, 6vw, 68px) clamp(22px, 5vw, 64px); border: 1px solid var(--line); border-radius: 30px; background: radial-gradient(90% 120% at 100% 0%, var(--glow), transparent 60%), var(--bg-1); }
+  .hello h2 { font-family: var(--font-d); font-stretch: 112%; font-weight: 700; font-size: clamp(2.5rem, 8vw, 6.2rem); line-height: .92; letter-spacing: -.035em; margin-top: 14px; }
+  .hello h2 .ac { color: var(--accent); }
+  .hello > p { margin-top: 20px; color: var(--dim); max-width: 38em; font-size: 1.08rem; }
+  .ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin-top: 34px; border-top: 1px solid var(--line-2); }
+  .ways a, .ways div { display: block; padding: 16px 0; }
+  .ways .eyebrow { display: block; margin-bottom: 4px; font-size: 11px; }
+  .ways b { font-weight: 500; font-size: 15.5px; word-break: break-word; transition: color .2s; }
+  .ways a:hover b { color: var(--accent); }
+
+  footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 34px 0 44px; color: var(--dim); font-family: var(--font-m); font-size: 12px; letter-spacing: .04em; }
+  footer .off { max-width: 60ch; }
+  footer .flag { display: inline-block; border-radius: 2px; overflow: hidden; line-height: 0; }
+
+  /* ---------- reveal on scroll (CSS only, so it never depends on the motion layer) ---------- */
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  /* ---------- narrow screens ---------- */
+  @media screen and (max-width: 900px) {
+    .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .heroMid { grid-template-columns: 1fr; }
+  }
+  @media screen and (max-width: 760px) {
+    :root { --lw: 0px; }
+    body { font-size: 16px; }
+    .nav { display: none; }
+    .barIn { gap: 12px; }
+    .barIn .tgl { margin-left: auto; }
+    .heroTop { grid-template-columns: 1fr; }
+    .portrait { order: -1; border-radius: 22px; }
+    .stats b { font-size: 2rem; }
+    .stats span { font-size: 10px; letter-spacing: .08em; }
+    .now { grid-template-columns: 1fr; }
+    .map { padding: 16px 14px 14px; border-radius: 18px; }
+    .axis span:nth-child(even) { display: none; }
+    .lane { grid-template-columns: 1fr; height: auto; padding: 5px 0 3px; }
+    .lane .lb { padding: 0 2px; font-size: 13.5px; }
+    .track { height: 22px; }
+    .bar-x { top: 5px; bottom: 5px; }
+    a.lane:hover .bar-x, .lane.on .bar-x { top: 3px; bottom: 3px; }
+    .lane.edu .bar-x { top: 8px; bottom: 8px; }
+    .role { grid-template-columns: 1fr; padding: 24px 0 26px; }
+    .role::before { left: -12px; }
+    .when b { display: inline; }
+    .when br { display: none; }
+    .when span::before { content: " · "; }
+    .cols { grid-template-columns: 1fr; }
+    .kv { grid-template-columns: 112px minmax(0, 1fr); }
+    .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .hello { border-radius: 22px; }
+  }
+  @media screen and (max-width: 420px) {
+    .ways { grid-template-columns: 1fr; }
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pdf { padding: 9px 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+
+  /* ---------- print: a clean paper CV ---------- */
+  @media print {
+    :root, [data-theme] { --bg:#fff; --bg-1:#fff; --bg-2:#fff; --line:#ddd; --line-2:#bbb; --text:#111; --dim:#555; --accent:#146B5E; --on-c:#fff; --live:#146B5E; --own:#8A5F0A; --edu:#aaa; --glow: transparent; }
+    @page { margin: 14mm 13mm; }
+    body { font-size: 9.5pt; line-height: 1.45; }
+    :root { --lw: 104pt; }
+    .lane .lb { font-size: 9pt; }
+    .kv, .edu li { font-size: 9.5pt; padding: 6pt 0; }
+    .edu span, .when { font-size: 8.5pt; }
+    body::before, .bar, .filter, .filterOut, .readout, .guide, .cta, .more, .skip, #experience .secNote { display: none !important; }
+    .today::after { content: none; }
+    .heroMid { grid-template-columns: 1.3fr 1fr; gap: 20pt; margin-top: 16pt; }
+    .lede { font-size: 12pt; }
+    .stats b { font-size: 22pt; }
+    .now { margin-top: 14pt; padding: 8pt 12pt; }
+    .map { margin-top: 12pt; padding: 12pt; }
+    .lane { height: 20pt; }
+    .bar-x { top: 7px; bottom: 7px; }
+    .lane.edu .bar-x { top: 10px; bottom: 10px; }
+    .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .role { grid-template-columns: 120pt minmax(0, 1fr); padding: 12pt 0; }
+    .role h3 { font-size: 14pt; }
+    .role p.what, .role p.did { margin-top: 5pt; }
+    .tags { margin-top: 7pt; }
+    .secHead h2 { font-size: 20pt; }
+    .cols { gap: 0 24pt; }
+    .js .rv { opacity: 1 !important; transform: none !important; }
+    .fx-wait .name { opacity: 1; }
+    .wrap { width: 100%; }
+    .hero { padding: 0 0 18pt; }
+    .name { font-size: 46pt; }
+    .portrait { width: 92pt; box-shadow: none; }
+    .sec { padding-top: 22pt; }
+    .map, .hello, .now, .app { background: none; }
+    .map, .role, .app, .edu li, .kv { break-inside: avoid; }
+    .bar-x, .dot, .ring { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .lane.dim, .js .role.rv.dim, .role.dim { opacity: 1; }
+    .hello { margin-top: 24pt; padding: 18pt; }
+    .hello h2 { font-size: 30pt; }
+    .apps { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .app img { width: 34pt; height: 34pt; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to experience</a>
+
+<div class="bar" id="bar">
+  <div class="wrap barIn">
+    <a class="mark" href="#top" aria-label="Artem Yakovlev, back to top"><i></i>AY</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#products">Products</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="tgl" id="tgl" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="pdf" href="./ArtemYakovlevCV(2026).pdf" download>CV&nbsp;·&nbsp;PDF&nbsp;↓</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div class="heroTop">
+      <div>
+        <span class="eyebrow">Senior Mobile Software Architect · Remote · Zaporizhzhya, Ukraine</span>
+        <h1 class="name"><span><i>Artem</i></span><span><i>Yakovlev</i></span></h1>
       </div>
-    </header>
+      <img class="portrait rv" style="--d:.25s" src="assets/portrait.jpg" alt="Portrait of Artem Yakovlev" width="232" height="232" />
+    </div>
 
-    <main id="top" class="shell">
-      <section class="hero">
-        <article class="panel hero-copy">
-          <span class="eyebrow">Senior Mobile Software Architect</span>
-          <h1>Artem <span>Yakovlev</span></h1>
-          <p>
-            Innovative and solutions-driven software programmer with over 10
-            years of experience. I work across the full software development
-            lifecycle, from concept to delivery of next-generation applications
-            and customisable solutions, with a strong foundation in algorithms,
-            data structures, and product-focused engineering.
-          </p>
-          <p>
-            Specialising in mobile development since 2014, I have built iOS
-            applications from inception to App Store release, mentored junior
-            developers, integrated cloud and backend services including
-            Firebase, AWS, and Azure, and supported reliable delivery with CI/CD
-            and automated testing practices.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#contact">Start a conversation</a>
-            <a class="button secondary" href="./ArtemYakovlevCV(2026).pdf"
-              >Download CV</a
-            >
-          </div>
-        </article>
-
-        <aside class="hero-meta">
-          <section class="panel identity-card">
-            <div class="portrait-frame">
-              <img
-                src="./Logo.jpeg"
-                alt="Portrait of Artem Yakovlev"
-              />
-            </div>
-            <div class="identity-row">
-              <span class="status-dot" aria-hidden="true"></span>
-              <div>
-                <div class="identity-title">Based in Zaporizhzhya, Ukraine</div>
-                <div class="identity-role">Available for remote product work</div>
-              </div>
-            </div>
-            <div class="stat-grid">
-              <article class="stat-card">
-                <div class="stat-value">10+</div>
-                <div class="stat-label">Years in software delivery</div>
-              </article>
-              <article class="stat-card">
-                <div class="stat-value">2014</div>
-                <div class="stat-label">Focused on mobile since</div>
-              </article>
-              <article class="stat-card">
-                <div class="stat-value">2014</div>
-                <div class="stat-label">Mobile specialisation started</div>
-              </article>
-              <article class="stat-card">
-                <div class="stat-value">AWS</div>
-                <div class="stat-label">Firebase, Azure, CI/CD, automation</div>
-              </article>
-            </div>
-          </section>
-        </aside>
-      </section>
-
-      <section id="about" class="two-column">
-        <article class="panel section-panel">
-          <span class="section-label">About</span>
-          <h2>Built for teams that care about product quality</h2>
-          <p class="lede">
-            My background combines hands-on Swift development with architecture,
-            client coordination, and release discipline. I work across UIKit,
-            SwiftUI, API integration, Firebase-backed products, CI/CD, and
-            automated testing, with a strong emphasis on translating business
-            requirements into technical solutions that remain usable, secure,
-            and scalable.
-          </p>
-          <div class="impact-grid">
-            <article class="impact-card">
-              <strong>Architecture first</strong>
-              <p>
-                I define maintainable foundations early, so new features do not
-                turn into long-term delivery drag.
-              </p>
-            </article>
-            <article class="impact-card">
-              <strong>Product-aware execution</strong>
-              <p>
-                I translate business requirements into technical plans without
-                losing sight of release scope and user value.
-              </p>
-            </article>
-            <article class="impact-card">
-              <strong>Mentoring and coordination</strong>
-              <p>
-                I have supported junior engineers and coordinated with clients,
-                designers, and internal teams across remote setups.
-              </p>
-            </article>
-            <article class="impact-card">
-              <strong>Backend integration</strong>
-              <p>
-                I have delivered mobile apps connected to Firebase and broader
-                cloud services including AWS and Azure.
-              </p>
-            </article>
-          </div>
-        </article>
-
-        <article class="panel section-panel">
-          <span class="section-label">Focus</span>
-          <h2>What I usually help with</h2>
-          <div class="timeline">
-            <article class="timeline-card">
-              <div class="timeline-card-inner">
-                <h3>Launching new products</h3>
-                <p>
-                  Early-stage app architecture, core feature delivery, release
-                  preparation, and the engineering choices that matter before
-                  scale arrives.
-                </p>
-              </div>
-            </article>
-            <article class="timeline-card">
-              <div class="timeline-card-inner">
-                <h3>Stabilising growing apps</h3>
-                <p>
-                  Refactoring fragile code paths, improving collaboration, and
-                  reducing the delivery cost of every new iteration.
-                </p>
-              </div>
-            </article>
-            <article class="timeline-card">
-              <div class="timeline-card-inner">
-                <h3>Leading critical mobile work</h3>
-                <p>
-                  Technical direction, feature ownership, API integration, and
-                  practical delivery support for product and engineering teams.
-                </p>
-              </div>
-            </article>
-          </div>
-        </article>
-      </section>
-
-      <section id="experience" class="panel section-panel">
-        <span class="section-label">Experience</span>
-        <h2>Recent work</h2>
-        <p class="lede">
-          A resume-backed selection of recent roles across health tech, sports,
-          real estate, fintech, creator products, and AI-assisted media tools.
-        </p>
-
-        <div class="timeline">
-          <article class="timeline-card">
-            <div class="timeline-card-inner">
-              <div class="job-topline">
-                <h3>Senior iOS Engineer</h3>
-                <div class="job-meta">Aug 2025 - Dec 2025</div>
-              </div>
-              <div class="job-company">Wavy Health</div>
-              <div class="job-meta">Netherlands</div>
-              <p>
-                Worked on a heart-health product built around wearable and smart
-                home integrations. Covered application architecture, API
-                integration, client collaboration, and SwiftUI-based iOS
-                development with a strong focus on product reliability.
-              </p>
-              <div class="pill-row">
-                <span class="pill">SwiftUI</span>
-                <span class="pill">Swift</span>
-                <span class="pill">REST APIs</span>
-                <span class="pill">Firebase</span>
-                <span class="pill">Jira</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-card">
-            <div class="timeline-card-inner">
-              <div class="job-topline">
-                <h3>Senior iOS Developer</h3>
-                <div class="job-meta">Nov 2024 - Jun 2025</div>
-              </div>
-              <div class="job-company">Vylo Inc. / Arena: Sports Super App</div>
-              <div class="job-meta">United States</div>
-              <p>
-                Built features for a sports product that combined DFS-style
-                player pick'em contests, real-time player updates, trending
-                news, social content, and betting-oriented user flows. Covered
-                application development, third-party payment integration, API
-                work, and UIKit-based delivery.
-              </p>
-              <div class="pill-row">
-                <span class="pill">UIKit</span>
-                <span class="pill">Swift</span>
-                <span class="pill">Payments</span>
-                <span class="pill">Firebase</span>
-                <span class="pill">Xcode</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-card">
-            <div class="timeline-card-inner">
-              <div class="job-topline">
-                <h3>Senior iOS Architect</h3>
-                <div class="job-meta">Jul 2023 - Sep 2025</div>
-              </div>
-              <div class="job-company">Unreserved Inc.</div>
-              <div class="job-meta">Canada</div>
-              <p>
-                Served as the main iOS engineer and technical architect for a
-                real-estate platform. Led mobile architecture, feature
-                development, real-time auction workflows, and close coordination
-                with product stakeholders.
-              </p>
-              <div class="pill-row">
-                <span class="pill">Architecture</span>
-                <span class="pill">UIKit</span>
-                <span class="pill">Cloud Firestore</span>
-                <span class="pill">Jenkins</span>
-                <span class="pill">Fastlane</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-card">
-            <div class="timeline-card-inner">
-              <div class="job-topline">
-                <h3>Senior Mobile Engineer</h3>
-                <div class="job-meta">Nov 2021 - Mar 2023</div>
-              </div>
-              <div class="job-company">Reach Financial</div>
-              <div class="job-meta">New York, USA</div>
-              <p>
-                Contributed to a fintech platform focused on debt consolidation
-                and personal finance products. Worked in a modern iOS stack with
-                UIKit, testing, release automation, and AWS-connected delivery
-                practices.
-              </p>
-              <div class="pill-row">
-                <span class="pill">UIKit</span>
-                <span class="pill">Swift</span>
-                <span class="pill">Jenkins</span>
-                <span class="pill">Fastlane</span>
-                <span class="pill">AWS</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-card">
-            <div class="timeline-card-inner">
-              <div class="job-topline">
-                <h3>Senior iOS Developer</h3>
-                <div class="job-meta">Sep 2021 - Jul 2023</div>
-              </div>
-              <div class="job-company">Alua Messenger</div>
-              <div class="job-meta">Washington, USA</div>
-              <p>
-                Worked on a creator-focused platform for fan communities and
-                monetised content. Covered application architecture, task
-                management, Firebase cloud data flows, and UIKit + Swift
-                delivery.
-              </p>
-              <div class="pill-row">
-                <span class="pill">GraphQL</span>
-                <span class="pill">Firebase</span>
-                <span class="pill">UIKit</span>
-                <span class="pill">Jenkins</span>
-                <span class="pill">Fastlane</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-card">
-            <div class="timeline-card-inner">
-              <div class="job-topline">
-                <h3>iOS Developer</h3>
-                <div class="job-meta">Jul 2019 - Sep 2022</div>
-              </div>
-              <div class="job-company">VlogEasy</div>
-              <div class="job-meta">California, USA</div>
-              <p>
-                Built iOS features for an AI-assisted video editing product
-                aimed at business owners, influencers, and creators who needed
-                faster, lower-cost video production workflows.
-              </p>
-              <div class="pill-row">
-                <span class="pill">iOS</span>
-                <span class="pill">Objective-C</span>
-                <span class="pill">Video Editing</span>
-                <span class="pill">AI-Assisted UX</span>
-              </div>
-            </div>
-          </article>
+    <div class="heroMid">
+      <div class="rv" style="--d:.35s">
+        <p class="lede">I design and build iOS products end to end: architecture, delivery and App Store release. <em>Mobile since 2014, across health tech, sports, real estate, fintech and creator tools.</em></p>
+        <div class="cta">
+          <a class="btn main" href="mailto:yakovlev0509@yahoo.com">Email me</a>
+          <a class="btn" href="./ArtemYakovlevCV(2026).pdf" download>Download CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/artem-yakovlev0509/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/yakovlev0509" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-      </section>
+      </div>
+      <ul class="stats rv" style="--d:.45s">
+        <li><b data-count="12">12</b><span>Years in mobile</span></li>
+        <li><b data-count="9">9</b><span>Product teams</span></li>
+        <li><b data-count="7">7</b><span>Own apps live</span></li>
+      </ul>
+    </div>
 
-      <section id="expertise" class="two-column">
-        <article class="panel section-panel">
-          <span class="section-label">Expertise</span>
-          <h2>Core technical range</h2>
-          <div class="expertise-grid">
-            <article class="skill-card">
-              <strong>iOS native development</strong>
-              <p>
-                Swift, UIKit, SwiftUI, Apple platform conventions, release
-                preparation, and App Store-ready quality standards.
-              </p>
-            </article>
-            <article class="skill-card">
-              <strong>Application architecture</strong>
-              <p>
-                Pragmatic structure for feature delivery, maintainability, and
-                clear team ownership as products evolve.
-              </p>
-            </article>
-            <article class="skill-card">
-              <strong>Cloud-connected products</strong>
-              <p>
-                Firebase, REST APIs, and mobile workflows that depend on backend
-                services and operational reliability.
-              </p>
-            </article>
-            <article class="skill-card">
-              <strong>Delivery systems</strong>
-              <p>
-                CI/CD pipelines, automated testing support, debugging, and the
-                engineering discipline needed for repeatable releases.
-              </p>
-            </article>
-          </div>
-        </article>
+    <div class="now rv" style="--d:.55s">
+      <span class="eyebrow">Now</span>
+      <p><b>Co-founder &amp; CEO at <a href="https://skyhighapps.com" target="_blank" rel="noopener">Sky-High</a></b>, a mobile development studio, and shipping my own apps. Available for remote product work.</p>
+    </div>
+  </header>
 
-        <article class="panel section-panel">
-          <span class="section-label">Approach</span>
-          <h2>How I work with teams</h2>
-          <div class="quote-card">
-            <strong>
-              Clear ownership, direct communication, and technical decisions that
-              remain defensible under real product pressure.
-            </strong>
-            <p>
-              I aim to reduce ambiguity early, keep architecture proportionate to
-              the product stage, and make sure engineering choices support both
-              shipping speed and long-term maintainability.
-            </p>
-          </div>
-          <div class="quote-card">
-            <strong>Typical stack and tools</strong>
-            <p>
-              Swift, SwiftUI, UIKit, Objective-C, Firebase, Cloud Firestore,
-              GraphQL, REST APIs, Xcode, Jira, Trello, Fastlane, Jenkins,
-              automated testing, and modern release workflows.
-            </p>
-          </div>
-        </article>
-      </section>
+  <!-- ============ Experience ============ -->
+  <section class="sec" id="experience">
+    <div class="secHead rv"><h2>Experience</h2><span class="eyebrow">2012 — today</span></div>
+    <p class="secNote rv">Most of my work is long product engagements, often two in parallel. Move across the map to see what was running when, or filter it by stack.</p>
 
-      <section id="contact" class="panel section-panel">
-        <span class="section-label">Contact</span>
-        <h2>Let’s build something solid</h2>
-        <p class="lede">
-          If you need an experienced iOS engineer or mobile architect for a new
-          product, a hardening phase, or a leadership-heavy delivery role, this
-          page is ready to serve as a simple GitHub Pages portfolio.
-        </p>
-        <div class="contact-grid">
-          <article class="contact-card">
-            <strong>Email</strong>
-            <p>
-              <a href="mailto:yakovlev0509@yahoo.com">yakovlev0509@yahoo.com</a>
-            </p>
-          </article>
-          <article class="contact-card">
-            <strong>Phone</strong>
-            <p><a href="tel:+380951548364">+380 95 154 8364</a></p>
-          </article>
-          <article class="contact-card">
-            <strong>LinkedIn</strong>
-            <p>
-              <a href="https://linkedin.com/in/artem-yakovlev0509" target="_blank" rel="noreferrer"
-                >linkedin.com/in/artem-yakovlev0509</a
-              >
-            </p>
-          </article>
-          <article class="contact-card">
-            <strong>Location</strong>
-            <p>Zaporizhzhya, Ukraine</p>
-          </article>
+    <div class="filter rv" id="filter" role="group" aria-label="Filter roles by technology">
+      <span class="eyebrow">Stack</span>
+      <button class="chip" type="button" data-tag="swift" aria-pressed="false">Swift</button>
+      <button class="chip" type="button" data-tag="uikit" aria-pressed="false">UIKit</button>
+      <button class="chip" type="button" data-tag="swiftui" aria-pressed="false">SwiftUI</button>
+      <button class="chip" type="button" data-tag="objc" aria-pressed="false">Objective-C</button>
+      <button class="chip" type="button" data-tag="firebase" aria-pressed="false">Firebase</button>
+      <button class="chip" type="button" data-tag="aws" aria-pressed="false">AWS</button>
+      <button class="chip" type="button" data-tag="rest" aria-pressed="false">REST</button>
+      <button class="chip" type="button" data-tag="graphql" aria-pressed="false">GraphQL</button>
+      <button class="chip" type="button" data-tag="cicd" aria-pressed="false">Jenkins + Fastlane</button>
+      <button class="chip" type="button" data-tag="tests" aria-pressed="false">Test automation</button>
+      <button class="chip" type="button" data-tag="scenekit" aria-pressed="false">SceneKit</button>
+    </div>
+    <p class="filterOut" id="filterOut" aria-live="polite"></p>
+
+    <div class="map rv" id="map">
+      <div class="axis" aria-hidden="true">
+        <span style="--y:2012">2012</span><span style="--y:2013">13</span><span style="--y:2014">2014</span><span style="--y:2015">15</span><span style="--y:2016">2016</span><span style="--y:2017">17</span><span style="--y:2018">2018</span><span style="--y:2019">19</span><span style="--y:2020">2020</span><span style="--y:2021">21</span><span style="--y:2022">2022</span><span style="--y:2023">23</span><span style="--y:2024">2024</span><span style="--y:2025">25</span><span style="--y:2026">2026</span>
+      </div>
+      <div class="lanes" id="lanes">
+        <div class="grp">Product teams</div>
+        <a class="lane" href="#wavy" data-role="wavy" data-a="2025.583" data-b="2026"><span class="lb">Wavy Health</span><span class="track"><i class="bar-x" style="--a:2025.583;--b:2026"></i></span></a>
+        <a class="lane" href="#arena" data-role="arena" data-a="2024.833" data-b="2025.5"><span class="lb">Arena · Vylo Inc.</span><span class="track"><i class="bar-x" style="--a:2024.833;--b:2025.5"></i></span></a>
+        <a class="lane" href="#unreserved" data-role="unreserved" data-a="2023.5" data-b="2025.75"><span class="lb">Unreserved Inc.</span><span class="track"><i class="bar-x" style="--a:2023.5;--b:2025.75"></i></span></a>
+        <a class="lane" href="#simsaw" data-role="simsaw" data-a="2023.167" data-b="2023.833"><span class="lb">Simsaw LLC</span><span class="track"><i class="bar-x" style="--a:2023.167;--b:2023.833"></i></span></a>
+        <a class="lane" href="#alua" data-role="alua" data-a="2021.667" data-b="2023.583"><span class="lb">Alua Messenger</span><span class="track"><i class="bar-x" style="--a:2021.667;--b:2023.583"></i></span></a>
+        <a class="lane" href="#reach" data-role="reach" data-a="2021.833" data-b="2023.25"><span class="lb">Reach Financial</span><span class="track"><i class="bar-x" style="--a:2021.833;--b:2023.25"></i></span></a>
+        <a class="lane" href="#vlogeasy" data-role="vlogeasy" data-a="2019.5" data-b="2022.75"><span class="lb">VlogEasy</span><span class="track"><i class="bar-x" style="--a:2019.5;--b:2022.75"></i></span></a>
+        <a class="lane" href="#bogza" data-role="bogza" data-a="2018.167" data-b="2020.917"><span class="lb">BOGZA</span><span class="track"><i class="bar-x" style="--a:2018.167;--b:2020.917"></i></span></a>
+        <a class="lane" href="#spire" data-role="spire" data-a="2012.083" data-b="2014.75"><span class="lb">Spire LLC</span><span class="track"><i class="bar-x" style="--a:2012.083;--b:2014.75"></i></span></a>
+
+        <div class="grp">Own apps</div>
+        <div class="lane own"><span class="lb">7 live</span><span class="track">
+          <a class="dot" style="--a:2016.82" href="https://apps.apple.com/us/app/fastrecorder-audio-recording/id1070536572" target="_blank" rel="noopener" title="FastRecorder · Oct 2016" aria-label="FastRecorder, released October 2016"></a>
+          <a class="dot" style="--a:2021.90" href="https://apps.apple.com/us/app/captionme-automatic-subtitles/id1590848394" target="_blank" rel="noopener" title="CaptionMe · Nov 2021" aria-label="CaptionMe, released November 2021"></a>
+          <a class="dot" style="--a:2022.90" href="https://apps.apple.com/us/app/pefi/id1568881718" target="_blank" rel="noopener" title="PeFi · Nov 2022" aria-label="PeFi, released November 2022"></a>
+          <a class="dot" style="--a:2026.33" href="https://apps.apple.com/us/app/nospoil-food-expiry-tracker/id6761074308" target="_blank" rel="noopener" title="NoSpoil · Apr 2026" aria-label="NoSpoil, released April 2026"></a>
+          <a class="dot" style="--a:2026.62" href="https://apps.apple.com/us/app/recmystory/id6775870721" target="_blank" rel="noopener" title="RecMyStory · Aug 2026" aria-label="RecMyStory, released August 2026"></a>
+          <a class="dot" style="--a:2026.80" href="https://apps.apple.com/us/app/ur-game-of-kings/id6808018011" target="_blank" rel="noopener" title="Ur: Game of Kings · Oct 2026" aria-label="Ur: Game of Kings, released October 2026"></a>
+          <a class="dot" style="--a:2026.96" href="https://apps.apple.com/us/app/vetto-food-scanner-checker/id6829157188" target="_blank" rel="noopener" title="Vetto · Dec 2026" aria-label="Vetto, released December 2026"></a>
+        </span></div>
+
+        <div class="grp">Education</div>
+        <div class="lane edu"><span class="lb">ZIEIT, three degrees</span><span class="track">
+          <i class="bar-x clip" style="--a:2012;--b:2014.583" title="Information Technology and Information Systems · Feb 2008 – Jul 2014"></i>
+          <i class="bar-x" style="--a:2014.667;--b:2015.5" title="Bachelor's in Computer Science · Sep 2014 – Jun 2015"></i>
+          <i class="bar-x" style="--a:2016.667;--b:2017.167" title="Master of Computer Science · Sep 2016 – Feb 2017"></i>
+        </span></div>
+
+        <i class="today" id="today" aria-hidden="true"></i>
+        <i class="guide" id="guide" aria-hidden="true"></i>
+      </div>
+      <div class="readout" id="readout" aria-hidden="true"><b>2012 → 2026</b><span>Nine product teams, seven own apps. Pick a bar to jump to the role.</span></div>
+    </div>
+
+    <ol class="roles" id="roles">
+      <li class="role rv" id="wavy" data-tags="swift swiftui rest firebase">
+        <div class="when"><b>Aug 2025 — Dec 2025</b><span>5 months</span><br><span>Netherlands</span></div>
+        <div>
+          <h3>Senior iOS Engineer</h3>
+          <p class="co">Wavy Health <span>· heart health, wearables</span></p>
+          <p class="what">A heart-health companion that learns from smartwatch data, tracks how you and your family are doing over time, and can alert the people you choose, or emergency services, when something changes.</p>
+          <p class="did">Application architecture and development in SwiftUI, API integration, and day-to-day coordination with the client and in-house developers.</p>
+          <ul class="tags"><li data-t="swiftui">SwiftUI</li><li data-t="swift">Swift</li><li data-t="rest">REST API</li><li data-t="firebase">Firebase</li><li>Jira</li></ul>
         </div>
-      </section>
-    </main>
+      </li>
 
-    <footer class="shell">
-      <p>Built as a lightweight static portfolio for GitHub Pages.</p>
-    </footer>
-  </body>
+      <li class="role rv" id="arena" data-tags="swift uikit rest firebase">
+        <div class="when"><b>Nov 2024 — Jun 2025</b><span>8 months</span><br><span>United States</span></div>
+        <div>
+          <h3>Senior iOS Developer</h3>
+          <p class="co">Vylo Inc. <span>· Arena: Sports Super App</span></p>
+          <p class="what">Daily fantasy pick’em contests, real-time player updates, trending news and social content in one app, with the option to place a bet on a favourite player.</p>
+          <p class="did">Feature development in UIKit, third-party payment integration, API integration, and coordination with the client and internal developers.</p>
+          <ul class="tags"><li data-t="uikit">UIKit</li><li data-t="swift">Swift</li><li>Payments</li><li data-t="rest">REST API</li><li data-t="firebase">Cloud Firestore</li><li>Jira</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="unreserved" data-tags="swift uikit firebase aws cicd">
+        <div class="when"><b>Jul 2023 — Sep 2025</b><span>2 yrs 3 mos</span><br><span>Canada</span></div>
+        <div>
+          <h3>Senior iOS Architect</h3>
+          <p class="co">Unreserved Inc. <span>· real-estate auctions</span></p>
+          <p class="what">A Canadian real-estate platform that simplifies buying and selling homes through online auctions.</p>
+          <p class="did">Main iOS developer and application architect. Designed the mobile architecture, led development, built real-time bidding and property listings on Cloud Firestore, and kept the app in step with backend services.</p>
+          <ul class="tags"><li>Architecture</li><li data-t="uikit">UIKit</li><li data-t="swift">Swift</li><li data-t="firebase">Cloud Firestore</li><li data-t="aws">AWS</li><li data-t="cicd">Jenkins</li><li data-t="cicd">Fastlane</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="simsaw" data-tags="swift uikit firebase aws cicd">
+        <div class="when"><b>Mar 2023 — Oct 2023</b><span>8 months, part-time</span><br><span>United States</span></div>
+        <div>
+          <h3>Senior iOS Developer</h3>
+          <p class="co">Simsaw LLC <span>· Status</span></p>
+          <p class="what">A personal dashboard for acknowledging and tracking daily results, and for recognising the patterns behind good and bad days.</p>
+          <p class="did">Application architecture, turning client requests into clear tasks for other developers, product management support, Firestore data, and UIKit development.</p>
+          <ul class="tags"><li>Architecture</li><li data-t="uikit">UIKit</li><li data-t="swift">Swift</li><li data-t="firebase">Cloud Firestore</li><li data-t="aws">AWS</li><li data-t="cicd">Jenkins</li><li data-t="cicd">Fastlane</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="alua" data-tags="swift uikit graphql firebase cicd tests">
+        <div class="when"><b>Sep 2021 — Jul 2023</b><span>1 yr 11 mos</span><br><span>Washington, USA</span></div>
+        <div>
+          <h3>Senior iOS Developer</h3>
+          <p class="co">Alua Messenger <span>· creator platform</span></p>
+          <p class="what">A platform where creators run their own exclusive fan clubs, talk to fans and earn from the content they make.</p>
+          <p class="did">Application architecture, task management, Firebase data management, and UIKit + Swift development.</p>
+          <ul class="tags"><li data-t="graphql">GraphQL</li><li data-t="uikit">UIKit</li><li data-t="swift">Swift</li><li data-t="firebase">Firebase</li><li data-t="cicd">Jenkins</li><li data-t="cicd">Fastlane</li><li data-t="tests">Test automation</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="reach" data-tags="swift uikit aws cicd tests">
+        <div class="when"><b>Nov 2021 — Mar 2023</b><span>1 yr 5 mos</span><br><span>New York, USA</span></div>
+        <div>
+          <h3>Senior Mobile Engineer</h3>
+          <p class="co">Reach Financial <span>· fintech</span></p>
+          <p class="what">A fintech platform for debt consolidation and personal loans that has helped its customers pay off over $1 billion in debt.</p>
+          <p class="did">iOS development in Swift and UIKit with automated tests, Jenkins and Fastlane release pipelines, AWS-backed services, and software documentation.</p>
+          <ul class="tags"><li data-t="uikit">UIKit</li><li data-t="swift">Swift</li><li data-t="tests">Test automation</li><li data-t="cicd">Jenkins</li><li data-t="cicd">Fastlane</li><li data-t="aws">AWS</li><li>Jira</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="vlogeasy" data-tags="objc">
+        <div class="when"><b>Jul 2019 — Sep 2022</b><span>3 yrs 3 mos</span><br><span>California, USA</span></div>
+        <div>
+          <h3>iOS Developer</h3>
+          <p class="co">VlogEasy <span>· now VideoEasy, AI video editor</span></p>
+          <p class="what">A video editor for business owners, influencers and creators. Its Jumpcut feature uses AI to edit videos automatically, so good video takes less time and money.</p>
+          <ul class="tags"><li data-t="objc">Objective-C</li><li>Video editing</li><li>iOS</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="bogza" data-tags="swift objc scenekit">
+        <div class="when"><b>Mar 2018 — Nov 2020</b><span>2 yrs 9 mos</span><br><span>Portland, USA</span></div>
+        <div>
+          <h3>iOS Developer</h3>
+          <p class="co">BOGZA <span>· 3D visualisation studio</span></p>
+          <p class="what">A creative studio producing immersive 3D visuals, video and interactive experiences for new real-estate projects.</p>
+          <p class="did">iOS apps that work with 3D objects in SceneKit, including AirPlay output to a second screen.</p>
+          <ul class="tags"><li data-t="scenekit">SceneKit</li><li>3D on iOS</li><li>AirPlay</li><li data-t="objc">Objective-C</li><li data-t="swift">Swift</li></ul>
+        </div>
+      </li>
+
+      <li class="role rv" id="spire" data-tags="swift objc">
+        <div class="when"><b>Feb 2012 — Sep 2014</b><span>2 yrs 8 mos</span><br><span>Zaporizhzhia, Ukraine</span></div>
+        <div>
+          <h3>Junior iOS Developer / Sales and Project Manager</h3>
+          <p class="co">Spire LLC</p>
+          <p class="what">Where it started: iOS development alongside sales and project management.</p>
+          <ul class="tags"><li data-t="objc">Objective-C</li><li data-t="swift">Swift</li><li>Xcode</li><li>Project management</li><li>Sales</li></ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ Own products ============ -->
+  <section class="sec" id="products">
+    <div class="secHead rv"><h2>Own products</h2><span class="eyebrow">7 live on the App Store</span></div>
+    <p class="secNote rv">Alongside client work I ship my own apps, from idea to release. Four of the seven shipped in 2026.</p>
+    <div class="apps" id="apps">
+      <a class="app rv" style="--d:.00s" href="https://apps.apple.com/us/app/nospoil-food-expiry-tracker/id6761074308" target="_blank" rel="noopener"><img src="assets/apps/nospoil.png" alt="" width="60" height="60" loading="lazy"><b>NoSpoil</b><span>Food &amp; Drink · 2026</span></a>
+      <a class="app rv" style="--d:.05s" href="https://apps.apple.com/us/app/vetto-food-scanner-checker/id6829157188" target="_blank" rel="noopener"><img src="assets/apps/vetto.png" alt="" width="60" height="60" loading="lazy"><b>Vetto</b><span>Health · 2026</span></a>
+      <a class="app rv" style="--d:.10s" href="https://apps.apple.com/us/app/recmystory/id6775870721" target="_blank" rel="noopener"><img src="assets/apps/recmystory.png" alt="" width="60" height="60" loading="lazy"><b>RecMyStory</b><span>Lifestyle · 2026</span></a>
+      <a class="app rv" style="--d:.15s" href="https://apps.apple.com/us/app/ur-game-of-kings/id6808018011" target="_blank" rel="noopener"><img src="assets/apps/ur.png" alt="" width="60" height="60" loading="lazy"><b>Ur: Game of Kings</b><span>Games · 2026</span></a>
+      <a class="app rv" style="--d:.20s" href="https://apps.apple.com/us/app/captionme-automatic-subtitles/id1590848394" target="_blank" rel="noopener"><img src="assets/apps/captionme.png" alt="" width="60" height="60" loading="lazy"><b>CaptionMe</b><span>Video · 2021</span></a>
+      <a class="app rv" style="--d:.25s" href="https://apps.apple.com/us/app/pefi/id1568881718" target="_blank" rel="noopener"><img src="assets/apps/pefi.png" alt="" width="60" height="60" loading="lazy"><b>PeFi</b><span>Finance · 2022</span></a>
+      <a class="app rv" style="--d:.30s" href="https://apps.apple.com/us/app/fastrecorder-audio-recording/id1070536572" target="_blank" rel="noopener"><img src="assets/apps/fastrecorder.png" alt="" width="60" height="60" loading="lazy"><b>FastRecorder</b><span>Productivity · 2016</span></a>
+    </div>
+    <a class="more rv" href="https://yakovlev0509.github.io/links/" target="_blank" rel="noopener">Take the product tour ↗</a>
+  </section>
+
+  <!-- ============ Skills & education ============ -->
+  <section class="sec" id="skills">
+    <div class="secHead rv"><h2>Skills &amp; education</h2><span class="eyebrow">Toolbox</span></div>
+    <div class="cols">
+      <div class="rv">
+        <h3>Technical range</h3>
+        <dl>
+          <div class="kv"><dt>iOS</dt><dd>Swift, SwiftUI, UIKit, Objective-C, SceneKit, Xcode</dd></div>
+          <div class="kv"><dt>Architecture</dt><dd>Mobile architecture from first commit to App Store release</dd></div>
+          <div class="kv"><dt>Backend &amp; cloud</dt><dd>Firebase, Cloud Firestore, AWS, Azure, REST, GraphQL</dd></div>
+          <div class="kv"><dt>Delivery</dt><dd>CI/CD with Jenkins and Fastlane, automated testing</dd></div>
+          <div class="kv"><dt>Also write</dt><dd>C/C++, Python, Java, JavaScript, Kotlin</dd></div>
+          <div class="kv"><dt>With people</dt><dd>Team and project leadership, mentoring junior developers, client coordination</dd></div>
+        </dl>
+        <h3 style="margin-top:28px">Languages</h3>
+        <div class="langs">
+          <div class="lang"><span class="ring" style="--p:90">90</span>English</div>
+          <div class="lang"><span class="ring" style="--p:50">50</span>Spanish</div>
+        </div>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <h3>Education</h3>
+        <ul class="edu">
+          <li><span class="yr">2016 — 2017</span><div><b>Master of Computer Science</b><span>Zaporizhzhya Institute of Economics and Information Technologies</span></div></li>
+          <li><span class="yr">2014 — 2015</span><div><b>Bachelor’s Degree in Computer Science</b><span>Zaporizhzhya Institute of Economics and Information Technologies</span></div></li>
+          <li><span class="yr">2008 — 2014</span><div><b>Information Technology and Information Systems</b><span>Zaporizhzhya Institute of Economics and Information Technologies</span></div></li>
+        </ul>
+        <h3 style="margin-top:28px">Training and courses</h3>
+        <ul class="edu">
+          <li><span class="yr">Mar 2025</span><div><b>Blockchain for Business Sustainability</b><span>Binance Academy</span></div></li>
+          <li><span class="yr">Jan 2017</span><div><b>Certificate in Advanced Software Architecture Design</b><span>“Step” IT Academy</span></div></li>
+          <li><span class="yr">Feb 2016</span><div><b>Certificate in Advanced Upwork Sales Techniques</b><span>Upwork Top Rated</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="hello rv" id="contact">
+    <span class="eyebrow">Contact</span>
+    <h2>Let’s build <span class="ac">something solid</span></h2>
+    <p>If you need an experienced iOS engineer or mobile architect for a new product, a hardening phase or a leadership-heavy delivery role, write to me.</p>
+    <div class="ways">
+      <a href="mailto:yakovlev0509@yahoo.com"><span class="eyebrow">Email</span><b>yakovlev0509@yahoo.com</b></a>
+      <a href="tel:+380951548364"><span class="eyebrow">Phone</span><b>+380 95 154 8364</b></a>
+      <a href="https://www.linkedin.com/in/artem-yakovlev0509/" target="_blank" rel="noopener"><span class="eyebrow">LinkedIn</span><b>artem-yakovlev0509 ↗</b></a>
+      <a href="https://github.com/yakovlev0509" target="_blank" rel="noopener"><span class="eyebrow">GitHub</span><b>yakovlev0509 ↗</b></a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="off">© <span id="yr">2026</span> Artem Yakovlev · Off hours: Brazilian jiu-jitsu, cars and motorsport, console games, travel.</span>
+    <span class="flag" role="img" aria-label="Ukraine">
+      <svg viewBox="0 0 24 16" width="23" height="15" aria-hidden="true"><rect width="24" height="8" fill="#0057B7"/><rect y="8" width="24" height="8" fill="#FFD700"/></svg>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* Theme */
+  $('#tgl').addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('ay-theme', t); } catch (e) {}
+    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'dark' ? '#0A0B0D' : '#F2F1EC');
+  });
+
+  /* Top bar gets a rule once the page scrolls */
+  var bar = $('#bar');
+  var onScroll = function () { bar.classList.toggle('stuck', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Reveal on scroll. Without IntersectionObserver everything is simply shown. */
+  var rv = $$('.rv');
+  if (!('IntersectionObserver' in window)) { rv.forEach(function (el) { el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+  window.addEventListener('beforeprint', function () { rv.forEach(function (el) { el.classList.add('in'); }); });
+
+  /* Current section in the nav */
+  var links = $$('.nav a'), secs = links.map(function (a) { return $(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a, i) { a.classList.toggle('cur', secs[i] === e.target); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    secs.forEach(function (s) { if (s) so.observe(s); });
+  }
+
+  /* ---------- career map ---------- */
+  var Y0 = 2012, SPAN = 15, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var lanes = $('#lanes'), guide = $('#guide'), readout = $('#readout'), today = $('#today');
+  var rows = $$('a.lane', lanes), roles = $$('.role');
+  var restText = readout.innerHTML;
+  var now = new Date(), nowY = now.getFullYear() + now.getMonth() / 12 + now.getDate() / 365;
+  var endY = Math.min(nowY, Y0 + SPAN);
+  today.style.setProperty('--tx', ((endY - Y0) / SPAN).toFixed(4));
+  if (nowY > Y0 + SPAN) today.style.display = 'none';
+
+  function labelW() { return parseFloat(getComputedStyle(lanes).getPropertyValue('--lw')) || 0; }
+  function scrub(clientX) {
+    var r = lanes.getBoundingClientRect(), lw = labelW();
+    var f = (clientX - r.left - lw) / (r.width - lw);
+    if (f < 0 || f > 1) { rest(); return; }
+    var y = Math.min(Y0 + f * SPAN, endY);
+    f = (y - Y0) / SPAN;
+    lanes.style.setProperty('--gx', f.toFixed(4));
+    guide.classList.add('show');
+    var yr = Math.floor(y), mo = Math.min(11, Math.floor((y - yr) * 12));
+    var on = rows.filter(function (a) {
+      var hit = y >= +a.dataset.a && y < +a.dataset.b;
+      a.classList.toggle('on', hit);
+      return hit;
+    }).map(function (a) { return $('.lb', a).textContent; });
+    var txt = on.length === 0 ? 'No product team on record this month.'
+      : on.length === 1 ? '<em>' + on[0] + '</em>'
+      : on.length + ' in parallel: <em>' + on.join('</em>, <em>') + '</em>';
+    readout.innerHTML = '<b>' + MON[mo] + ' ' + yr + '</b><span>' + txt + '</span>';
+  }
+  function rest() {
+    guide.classList.remove('show');
+    rows.forEach(function (a) { a.classList.remove('on'); });
+    readout.innerHTML = restText;
+  }
+  lanes.addEventListener('pointermove', function (e) { scrub(e.clientX); });
+  lanes.addEventListener('pointerdown', function (e) { scrub(e.clientX); });
+  lanes.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rest(); });
+  rows.forEach(function (a) {
+    a.addEventListener('focus', function () {
+      var r = lanes.getBoundingClientRect(), lw = labelW();
+      var mid = (+a.dataset.a + +a.dataset.b) / 2;
+      scrub(r.left + lw + (mid - Y0) / SPAN * (r.width - lw));
+    });
+    a.addEventListener('blur', rest);
+  });
+
+  /* ---------- stack filter ---------- */
+  var chips = $$('#filter .chip'), out = $('#filterOut'), active = null;
+  chips.forEach(function (c) {
+    var n = roles.filter(function (r) { return (' ' + r.dataset.tags + ' ').indexOf(' ' + c.dataset.tag + ' ') > -1; }).length;
+    var s = document.createElement('sup'); s.textContent = n; s.setAttribute('aria-label', n + ' roles'); c.appendChild(s);
+    c.dataset.n = n;
+    c.addEventListener('click', function () {
+      active = active === c.dataset.tag ? null : c.dataset.tag;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.tag === active)); });
+      roles.forEach(function (r) {
+        var hit = !active || (' ' + r.dataset.tags + ' ').indexOf(' ' + active + ' ') > -1;
+        r.classList.toggle('dim', !hit);
+        var row = $('a.lane[data-role="' + r.id + '"]'); if (row) row.classList.toggle('dim', !hit);
+        $$('.tags li', r).forEach(function (li) { li.classList.toggle('hit', !!active && li.dataset.t === active); });
+      });
+      out.innerHTML = active ? '<b>' + c.firstChild.textContent + '</b> in ' + c.dataset.n + ' of ' + roles.length + ' roles. Tap again to clear.' : '';
+    });
+  });
+})();
+</script>
+<script type="module" src="assets/cv.js"></script>
+</body>
 </html>
