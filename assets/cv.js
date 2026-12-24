@@ -87,11 +87,11 @@ if (!calm) {
   var nums = $$('.stats b[data-count]');
   seen($('.stats'), function () {
     nums.forEach(function (b, i) {
-      var to = +b.dataset.count, o = { v: 0 };
+      var to = +b.dataset.count, o = { v: 0 }, sfx = b.dataset.suffix || '';
       b.textContent = '0';
       animate(o, { v: to, duration: 1300, delay: 500 + i * 140, ease: 'outExpo',
         onUpdate: function () { b.textContent = Math.round(o.v); },
-        onComplete: function () { b.textContent = to; } });
+        onComplete: function () { b.textContent = to + sfx; } });
     });
   }, '0px');
 
@@ -178,4 +178,15 @@ if (!calm) {
     });
     b.addEventListener('pointerleave', function () { b.style.translate = ''; });
   });
+}
+
+/* ---------- career drive: the 3D scene is fetched only when it is about to be seen ---------- */
+var drive = $('#drive');
+if (drive && root.classList.contains('has3d')) {
+  var dio = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    dio.disconnect();
+    import('./drive.js').then(function (m) { m.start(drive); }).catch(function () { drive.classList.add('failed'); });
+  }, { rootMargin: '1200px 0px' });
+  dio.observe(drive);
 }

@@ -6,7 +6,8 @@ It is a static site with no build step.
 
 - `index.html` is the whole page: markup, styles, and the script for the theme switch, the career map and the stack filter.
 - `assets/cv.js` is the motion layer (letter effects, the map drawing itself, counters). The page works without it.
-- `assets/vendor/` holds anime.js, copied in so the page does not depend on a CDN.
+- `assets/drive.js` is the Career drive: a three.js night city where scrolling drives a car past one stop per career step. The stops are the `STOPS` list at the top of the file. It loads only when the browser has WebGL2 and the visitor has not asked for reduced motion, and it is hidden in print.
+- `assets/vendor/` holds anime.js and a trimmed three.js build, copied in so the page does not depend on a CDN.
 - `assets/apps/` holds the icons of my own apps; `assets/portrait.jpg` and `assets/og.jpg` are the portrait and the share image.
 - `ArtemYakovlevCV(2026).pdf` is the downloadable CV. The page also prints as a clean paper CV.
 

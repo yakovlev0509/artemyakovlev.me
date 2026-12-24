@@ -33,6 +33,8 @@
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       r.classList.add('fx-wait');
       setTimeout(function () { r.classList.remove('fx-wait'); }, 1600);
+      // The career drive needs WebGL 2; without it (or with reduced motion) the section stays out of the page.
+      try { if (document.createElement('canvas').getContext('webgl2')) r.classList.add('has3d'); } catch (e) {}
     }
   })();
 </script>
@@ -56,6 +58,7 @@
     --glow: rgba(86,187,172,.13);
     --lw: 172px;                 /* width of the label column in the career map */
     --y0: 2012; --span: 15;      /* the map runs from 2012 to 2027 */
+    --page: var(--bg);
   }
   [data-theme="light"] {
     --bg:#F2F1EC; --bg-1:#FBFAF7; --bg-2:#FFFFFF; --line:#E0DED6; --line-2:#C9C6BC;
@@ -148,6 +151,61 @@
   .now a:hover { color: var(--accent); border-color: var(--accent); }
   @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 50%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
 
+
+  /* ---------- career drive (3D) ---------- */
+  .cue { display: none; }
+  .has3d .cue { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-family: var(--font-m); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .cue i { font-style: normal; display: inline-block; animation: nudge 1.8s var(--ease) infinite; }
+  @keyframes nudge { 0%,100% { transform: none; } 50% { transform: translateY(5px); } }
+  .drive { display: none; }
+  .has3d .drive {
+    display: block; position: relative; height: 940vh; margin: 0 calc(50% - 50vw);
+    --bg:#0A0B0D; --bg-1:#111317; --line:#22262D; --line-2:#333943; --text:#ECEEF1; --dim:#9097A1; --accent:#56BBAC; --on-c:#07100F; --live:#7FC79B;
+    color: var(--text); background: #0A0B0D;
+  }
+  .has3d .drive.failed { display: none; }
+  .driveStick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .driveStick canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .drive.ready canvas { opacity: 1; }
+  .driveStick::before, .driveStick::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; z-index: 1; pointer-events: none; }
+  .driveStick::before { top: 0; background: linear-gradient(var(--page), transparent); }
+  .driveStick::after { bottom: 0; height: 90px; background: linear-gradient(transparent, var(--page)); }
+  .hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; opacity: 0; transition: opacity .8s .3s; }
+  .drive.ready .hud { opacity: 1; }
+  .hud a, .hud button { pointer-events: auto; }
+  .hudTop { margin-top: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hudTop .eyebrow { color: var(--text); text-shadow: 0 1px 12px #000; }
+  .hudSkip { font-family: var(--font-m); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(13,16,20,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; transition: border-color .2s, color .2s; }
+  .hudSkip:hover { border-color: var(--accent); color: var(--accent); }
+  .hudMain { margin-top: auto; padding-bottom: 104px; }
+  .hudYear { font-family: var(--font-d); font-stretch: 112%; font-weight: 800; font-size: clamp(4.2rem, 11vw, 9.4rem); line-height: .85; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1.5px rgba(236,238,241,.6); }
+  .hudCard { margin-top: 18px; width: min(440px, 100%); padding: 20px 22px 18px; border: 1px solid var(--line-2); border-radius: 18px; background: rgba(13,16,20,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transform: translateY(16px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
+  .hudCard.on { opacity: 1; transform: none; }
+  .hudCard .eyebrow { color: var(--accent); font-size: 11px; }
+  .hudCard h3 { margin-top: 8px; font-family: var(--font-d); font-stretch: 110%; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.05; letter-spacing: -.025em; }
+  .hudCard .r { margin-top: 6px; font-weight: 500; font-size: 15.5px; }
+  .hudCard .l { margin-top: 8px; color: var(--dim); font-size: 15px; line-height: 1.5; }
+  .hudRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .hudRow a { font-weight: 500; font-size: 14.5px; border-bottom: 1px solid var(--line-2); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+  .hudCard:not(.on) a { pointer-events: none; }
+  .hudRow a:hover { color: var(--accent); border-color: var(--accent); }
+  .hudDone { font-family: var(--font-m); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-c); background: var(--accent); padding: 4px 9px; border-radius: 6px; opacity: 0; transform: scale(.8); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .hudDone.on { opacity: 1; transform: none; }
+  .hudHint { position: absolute; left: 0; right: 0; bottom: 82px; text-align: center; font-family: var(--font-m); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--text); text-shadow: 0 1px 12px #000; transition: opacity .4s; animation: nudge 1.8s var(--ease) infinite; }
+  .hudHint.off { opacity: 0; }
+  .radar { position: absolute; right: max(20px, calc(50% - 590px)); bottom: 100px; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; border: 1px solid var(--line-2); background: rgba(13,16,20,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .radar .rr { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linejoin: round; }
+  .radar .rd { fill: #E5B350; }
+  .radar .rc { fill: #fff; }
+  .hudTicksWrap { position: absolute; left: 0; right: 0; bottom: 30px; }
+  .hudTicks { position: relative; height: 28px; margin: 0 8px; }
+  .hudTicks::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-2); }
+  .hudTicks button { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #0D1014; border: 1.5px solid var(--dim); transition: transform .3s var(--ease), background .2s, border-color .2s; }
+  .hudTicks button::after { content: ""; position: absolute; inset: -10px; }
+  .hudTicks button:hover { border-color: var(--text); transform: scale(1.3); }
+  .hudTicks button.cur { background: var(--accent); border-color: var(--accent); transform: scale(1.5); }
+  .has3d .drive + .sec { padding-top: clamp(36px, 5vw, 60px); }
+
   /* ---------- sections ---------- */
   .sec { padding: clamp(52px, 7vw, 92px) 0 0; }
   .secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
@@ -180,6 +238,7 @@
   .lane .lb { font-size: 14.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px 0 8px; transition: color .2s; }
   .lane.on .lb, a.lane:hover .lb { color: var(--accent); }
   .lane.own .lb, .lane.edu .lb { color: var(--dim); font-weight: 400; }
+  .lane.base .bar-x { background: color-mix(in srgb, var(--accent) 26%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
   .track { position: relative; height: 100%; }
   .bar-x {
     position: absolute; top: 9px; bottom: 9px; border-radius: 5px; background: var(--accent);
@@ -238,10 +297,6 @@
   .edu time, .edu .yr { font-family: var(--font-m); font-size: 12.5px; color: var(--dim); padding-top: 3px; }
   .edu b { font-weight: 500; display: block; }
   .edu span { color: var(--dim); font-size: 14.5px; }
-  .langs { display: flex; gap: 28px; padding: 16px 0 4px; }
-  .lang { display: flex; align-items: center; gap: 12px; font-size: 15.5px; }
-  .ring { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-m); font-size: 11px; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); position: relative; isolation: isolate; }
-  .ring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--bg); z-index: -1; }
 
   /* ---------- contact ---------- */
   .hello { margin-top: clamp(60px, 8vw, 104px); padding: clamp(34px, 6vw, 68px) clamp(22px, 5vw, 64px); border: 1px solid var(--line); border-radius: 30px; background: radial-gradient(90% 120% at 100% 0%, var(--glow), transparent 60%), var(--bg-1); }
@@ -296,6 +351,16 @@
     .kv { grid-template-columns: 112px minmax(0, 1fr); }
     .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .hello { border-radius: 22px; }
+    .hudTop { margin-top: 78px; }
+    .hudTop .eyebrow { font-size: 10.5px; letter-spacing: .1em; }
+    .hudSkip { padding: 8px 12px; font-size: 11px; }
+    .hudMain { padding-bottom: 82px; }
+    .hudYear { font-size: 3.6rem; -webkit-text-stroke-width: 1.2px; }
+    .hudCard { margin-top: 12px; padding: 15px 16px 14px; border-radius: 16px; }
+    .hudCard .l { font-size: 14px; }
+    .radar { width: 84px; height: 84px; top: 128px; bottom: auto; right: 20px; }
+    .hudHint { bottom: 70px; }
+    .hudTicksWrap { bottom: 22px; }
   }
   @media screen and (max-width: 420px) {
     .ways { grid-template-columns: 1fr; }
@@ -318,7 +383,7 @@
     .lane .lb { font-size: 9pt; }
     .kv, .edu li { font-size: 9.5pt; padding: 6pt 0; }
     .edu span, .when { font-size: 8.5pt; }
-    body::before, .bar, .filter, .filterOut, .readout, .guide, .cta, .more, .skip, #experience .secNote { display: none !important; }
+    body::before, .bar, .drive, .cue, .filter, .filterOut, .readout, .guide, .cta, .more, .skip, #experience .secNote { display: none !important; }
     .today::after { content: none; }
     .heroMid { grid-template-columns: 1.3fr 1fr; gap: 20pt; margin-top: 16pt; }
     .lede { font-size: 12pt; }
@@ -344,7 +409,7 @@
     .sec { padding-top: 22pt; }
     .map, .hello, .now, .app { background: none; }
     .map, .role, .app, .edu li, .kv { break-inside: avoid; }
-    .bar-x, .dot, .ring { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bar-x, .dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .lane.dim, .js .role.rv.dim, .role.dim { opacity: 1; }
     .hello { margin-top: 24pt; padding: 18pt; }
     .hello h2 { font-size: 30pt; }
@@ -385,7 +450,7 @@
 
     <div class="heroMid">
       <div class="rv" style="--d:.35s">
-        <p class="lede">I design and build iOS products end to end: architecture, delivery and App Store release. <em>Mobile since 2014, across health tech, sports, real estate, fintech and creator tools.</em></p>
+        <p class="lede">I build iOS apps end to end, from the first screen to the backend and the App Store release. <em>12+ years in mobile, across health tech, sports, real estate, fintech and creator tools.</em></p>
         <div class="cta">
           <a class="btn main" href="mailto:yakovlev0509@yahoo.com">Email me</a>
           <a class="btn" href="./ArtemYakovlevCV(2026).pdf" download>Download CV</a>
@@ -394,7 +459,7 @@
         </div>
       </div>
       <ul class="stats rv" style="--d:.45s">
-        <li><b data-count="12">12</b><span>Years in mobile</span></li>
+        <li><b data-count="12" data-suffix="+">12+</b><span>Years in mobile</span></li>
         <li><b data-count="9">9</b><span>Product teams</span></li>
         <li><b data-count="7">7</b><span>Own apps live</span></li>
       </ul>
@@ -402,14 +467,39 @@
 
     <div class="now rv" style="--d:.55s">
       <span class="eyebrow">Now</span>
-      <p><b>Co-founder &amp; CEO at <a href="https://skyhighapps.com" target="_blank" rel="noopener">Sky-High</a></b>, a mobile development studio, and shipping my own apps. Available for remote product work.</p>
+      <p><b>Available for remote product work.</b> I made NoSpoil and three more apps this year, and I am building an iPhone video editor. Behind it all is <a href="https://skyhighapps.com" target="_blank" rel="noopener">Sky-High</a>, the studio I co-founded in 2014.</p>
     </div>
+    <a class="cue" href="#drive">Drive through the story <i>↓</i></a>
   </header>
+
+
+  <!-- ============ Career drive (3D). The same facts follow below as plain text. ============ -->
+  <section class="drive" id="drive" aria-label="Career drive: the story from 2012 to today as a night drive through a city. The same facts follow below.">
+    <div class="driveStick">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hud">
+        <div class="hudTop wrap"><span class="eyebrow">Career drive · 2012 → today</span><a class="hudSkip" href="#experience">Skip to the CV ↓</a></div>
+        <div class="hudMain wrap">
+          <div class="hudYear" id="hudYear" aria-hidden="true">2012</div>
+          <div class="hudCard" id="hudCard">
+            <span class="eyebrow" id="hudKick"></span>
+            <h3 id="hudTitle"></h3>
+            <p class="r" id="hudRole"></p>
+            <p class="l" id="hudLine"></p>
+            <div class="hudRow"><a id="hudLink" href="#experience"></a><span class="hudDone" id="hudDone">✓ Chapter done</span></div>
+          </div>
+        </div>
+        <p class="hudHint" id="hudHint" aria-hidden="true">Scroll to drive ↓</p>
+        <svg class="radar" viewBox="-66 -66 132 132" aria-hidden="true"><g id="radarMap"></g><path d="M0 -8 L6 7 L0 3.5 L-6 7Z" class="rc"/></svg>
+        <div class="hudTicksWrap"><div class="wrap"><div class="hudTicks" id="hudTicks"></div></div></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ Experience ============ -->
   <section class="sec" id="experience">
     <div class="secHead rv"><h2>Experience</h2><span class="eyebrow">2012 — today</span></div>
-    <p class="secNote rv">Most of my work is long product engagements, often two in parallel. Move across the map to see what was running when, or filter it by stack.</p>
+    <p class="secNote rv">Since 2014 I have worked through my own studio, mostly in long product engagements, often two in parallel. Move across the map to see what was running when, or filter it by stack.</p>
 
     <div class="filter rv" id="filter" role="group" aria-label="Filter roles by technology">
       <span class="eyebrow">Stack</span>
@@ -432,6 +522,9 @@
         <span style="--y:2012">2012</span><span style="--y:2013">13</span><span style="--y:2014">2014</span><span style="--y:2015">15</span><span style="--y:2016">2016</span><span style="--y:2017">17</span><span style="--y:2018">2018</span><span style="--y:2019">19</span><span style="--y:2020">2020</span><span style="--y:2021">21</span><span style="--y:2022">2022</span><span style="--y:2023">23</span><span style="--y:2024">2024</span><span style="--y:2025">25</span><span style="--y:2026">2026</span>
       </div>
       <div class="lanes" id="lanes">
+        <div class="grp">Own studio</div>
+        <a class="lane base" href="#skyhigh" data-a="2014.667" data-b="2027"><span class="lb">Sky-High</span><span class="track"><i class="bar-x" id="skyBar" style="--a:2014.667;--b:2026.98"></i></span></a>
+
         <div class="grp">Product teams</div>
         <a class="lane" href="#wavy" data-role="wavy" data-a="2025.583" data-b="2026"><span class="lb">Wavy Health</span><span class="track"><i class="bar-x" style="--a:2025.583;--b:2026"></i></span></a>
         <a class="lane" href="#arena" data-role="arena" data-a="2024.833" data-b="2025.5"><span class="lb">Arena · Vylo Inc.</span><span class="track"><i class="bar-x" style="--a:2024.833;--b:2025.5"></i></span></a>
@@ -464,10 +557,21 @@
         <i class="today" id="today" aria-hidden="true"></i>
         <i class="guide" id="guide" aria-hidden="true"></i>
       </div>
-      <div class="readout" id="readout" aria-hidden="true"><b>2012 → 2026</b><span>Nine product teams, seven own apps. Pick a bar to jump to the role.</span></div>
+      <div class="readout" id="readout" aria-hidden="true"><b>2012 → 2026</b><span>One studio, nine product teams, seven own apps. Pick a bar to jump to the role.</span></div>
     </div>
 
     <ol class="roles" id="roles">
+      <li class="role base rv" id="skyhigh">
+        <div class="when"><b>Sep 2014 — today</b><span>12 years</span><br><span>Zaporizhzhya, Ukraine</span></div>
+        <div>
+          <h3>Co-founder &amp; CEO</h3>
+          <p class="co">Sky-High <span>· mobile development studio</span></p>
+          <p class="what">The studio I co-founded in 2014: native iOS and Android, cross-platform, backend and web.</p>
+          <p class="did">It is the base for the product engagements below and for my own apps.</p>
+          <ul class="tags"><li>iOS</li><li>Android</li><li>Cross-platform</li><li>Backend</li><li>Web</li></ul>
+        </div>
+      </li>
+
       <li class="role rv" id="wavy" data-tags="swift swiftui rest firebase">
         <div class="when"><b>Aug 2025 — Dec 2025</b><span>5 months</span><br><span>Netherlands</span></div>
         <div>
@@ -594,14 +698,16 @@
           <div class="kv"><dt>Architecture</dt><dd>Mobile architecture from first commit to App Store release</dd></div>
           <div class="kv"><dt>Backend &amp; cloud</dt><dd>Firebase, Cloud Firestore, AWS, Azure, REST, GraphQL</dd></div>
           <div class="kv"><dt>Delivery</dt><dd>CI/CD with Jenkins and Fastlane, automated testing</dd></div>
+          <div class="kv"><dt>AI</dt><dd>Anthropic Claude and the Claude API in products and in daily work</dd></div>
           <div class="kv"><dt>Also write</dt><dd>C/C++, Python, Java, JavaScript, Kotlin</dd></div>
           <div class="kv"><dt>With people</dt><dd>Team and project leadership, mentoring junior developers, client coordination</dd></div>
         </dl>
         <h3 style="margin-top:28px">Languages</h3>
-        <div class="langs">
-          <div class="lang"><span class="ring" style="--p:90">90</span>English</div>
-          <div class="lang"><span class="ring" style="--p:50">50</span>Spanish</div>
-        </div>
+        <dl>
+          <div class="kv"><dt>English</dt><dd>Professional working</dd></div>
+          <div class="kv"><dt>Ukrainian, Russian</dt><dd>Native</dd></div>
+          <div class="kv"><dt>Spanish</dt><dd>Elementary</dd></div>
+        </dl>
       </div>
       <div class="rv" style="--d:.1s">
         <h3>Education</h3>
@@ -612,6 +718,7 @@
         </ul>
         <h3 style="margin-top:28px">Training and courses</h3>
         <ul class="edu">
+          <li><span class="yr">Anthropic</span><div><b>Building with the Claude API</b><span>Certificate</span></div></li>
           <li><span class="yr">Mar 2025</span><div><b>Blockchain for Business Sustainability</b><span>Binance Academy</span></div></li>
           <li><span class="yr">Jan 2017</span><div><b>Certificate in Advanced Software Architecture Design</b><span>“Step” IT Academy</span></div></li>
           <li><span class="yr">Feb 2016</span><div><b>Certificate in Advanced Upwork Sales Techniques</b><span>Upwork Top Rated</span></div></li>
@@ -688,12 +795,13 @@
   /* ---------- career map ---------- */
   var Y0 = 2012, SPAN = 15, MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var lanes = $('#lanes'), guide = $('#guide'), readout = $('#readout'), today = $('#today');
-  var rows = $$('a.lane', lanes), roles = $$('.role');
+  var rows = $$('a.lane:not(.base)', lanes), roles = $$('.role:not(.base)'), base = $('a.lane.base', lanes);
   var restText = readout.innerHTML;
   var now = new Date(), nowY = now.getFullYear() + now.getMonth() / 12 + now.getDate() / 365;
   var endY = Math.min(nowY, Y0 + SPAN);
   today.style.setProperty('--tx', ((endY - Y0) / SPAN).toFixed(4));
   if (nowY > Y0 + SPAN) today.style.display = 'none';
+  $('#skyBar').style.setProperty('--b', endY.toFixed(3));
 
   function labelW() { return parseFloat(getComputedStyle(lanes).getPropertyValue('--lw')) || 0; }
   function scrub(clientX) {
@@ -710,14 +818,16 @@
       a.classList.toggle('on', hit);
       return hit;
     }).map(function (a) { return $('.lb', a).textContent; });
-    var txt = on.length === 0 ? 'No product team on record this month.'
+    var sky = y >= +base.dataset.a; base.classList.toggle('on', sky);
+    if (sky) on.unshift('Sky-High');
+    var txt = on.length === 0 ? 'Studying, and about to start.'
       : on.length === 1 ? '<em>' + on[0] + '</em>'
       : on.length + ' in parallel: <em>' + on.join('</em>, <em>') + '</em>';
     readout.innerHTML = '<b>' + MON[mo] + ' ' + yr + '</b><span>' + txt + '</span>';
   }
   function rest() {
     guide.classList.remove('show');
-    rows.forEach(function (a) { a.classList.remove('on'); });
+    rows.forEach(function (a) { a.classList.remove('on'); }); base.classList.remove('on');
     readout.innerHTML = restText;
   }
   lanes.addEventListener('pointermove', function (e) { scrub(e.clientX); });
